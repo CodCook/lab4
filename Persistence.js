@@ -1,3 +1,5 @@
+const { read, truncate } = require('fs')
+
 const fs = require('fs').promises
 
 async function readCoursesFile(){
@@ -25,4 +27,29 @@ async function GetCoursesWithMinCapacity(cap){
 
 }
 
-async function updateCourseCapacity(code, newCap)
+async function updateCourseCapacity(code, newCap){
+    let data = await readCoursesFile()
+    let found = false
+    for (let c of data){
+        if (c.code === code){
+            c.capacity = newCap
+            found = true
+            break
+        }
+    }
+
+    if (found){
+        await writeCoursesFile(data)
+        return true
+
+    }
+
+    return false
+}
+
+module.exports = {
+    getAllCourses,
+    findCourseByCode,
+    GetCoursesWithMinCapacity,
+    updateCourseCapacity
+}
